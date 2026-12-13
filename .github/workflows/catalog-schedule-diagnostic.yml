@@ -1,0 +1,14 @@
+name: Catalog schedule diagnostic
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/catalog-schedule-diagnostic.yml']
+  schedule:
+    - cron: '2,7,12,17,22,27,32,37,42,47,52,57 * * * *'
+permissions: {}
+jobs:
+  confirm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "event=$GITHUB_EVENT_NAME ref=$GITHUB_REF actor=$GITHUB_ACTOR"
